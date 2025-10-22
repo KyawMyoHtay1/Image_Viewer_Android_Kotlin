@@ -21,7 +21,9 @@ class MainActivity : AppCompatActivity() {
         R.drawable.image7,
         R.drawable.image8,
         R.drawable.image9,
-        R.drawable.image10
+        R.drawable.image10,
+        R.drawable.image11,
+        R.drawable.image12
     )
     private var currentIndex = 0
 
