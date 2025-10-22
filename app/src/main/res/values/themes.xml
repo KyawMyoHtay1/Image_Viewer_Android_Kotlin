@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.ImageViewer" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <item name="colorPrimary">@color/button_color</item>
+        <item name="colorPrimaryVariant">@color/button_color</item>
+        <item name="colorOnPrimary">@color/button_text_color</item>
+        <item name="android:colorBackground">@color/background_color</item>
+    </style>
+
+    <style name="Theme.ImageViewer" parent="Base.Theme.ImageViewer" />
+</resources>

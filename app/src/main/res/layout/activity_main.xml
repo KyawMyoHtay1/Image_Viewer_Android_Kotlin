@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp"
+    android:background="@color/background_color">
+
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/image1"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/image_border"
+        android:contentDescription="@string/image_description" />
+
+    <TextView
+        android:id="@+id/imageCounter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Image 1 of 5"
+        android:textSize="16sp"
+        android:textColor="@color/button_color"
+        android:layout_marginBottom="20dp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnPrev"
+            android:text="@string/previous"
+            style="@style/NavButton"/>
+
+        <Button
+            android:id="@+id/btnNext"
+            android:text="@string/next"
+            style="@style/NavButton"/>
+
+    </LinearLayout>
+</LinearLayout>
