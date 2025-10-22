@@ -1,6 +1,7 @@
 package uk.ac.greenwich.kyawmyohtay.imageviewer
 
 import android.os.Bundle
+import android.view.animation.AnimationUtils
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
@@ -11,11 +12,16 @@ class MainActivity : AppCompatActivity() {
     private lateinit var imageView: ImageView
     private lateinit var imageCounter: TextView
     private val images = arrayOf(
-        R.drawable.image1,    // Keep existing images
-        R.drawable.image2,    // Keep existing images
-        R.drawable.image3,    // Replace with: nature1.jpg
-        R.drawable.image4,    // Replace with: nature2.jpg  
-        R.drawable.image5     // Replace with: nature3.jpg
+        R.drawable.image1,
+        R.drawable.image2,
+        R.drawable.image3,
+        R.drawable.image4,
+        R.drawable.image5,
+        R.drawable.image6,
+        R.drawable.image7,
+        R.drawable.image8,
+        R.drawable.image9,
+        R.drawable.image10
     )
     private var currentIndex = 0
 
@@ -42,7 +48,24 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateImageDisplay() {
-        imageView.setImageResource(images[currentIndex])
-        imageCounter.text = getString(R.string.image_counter, currentIndex + 1, images.size)
+        // Add fade out animation
+        val fadeOut = AnimationUtils.loadAnimation(this, android.R.anim.fade_out)
+        imageView.startAnimation(fadeOut)
+        
+        // Update image and counter after animation
+        fadeOut.setAnimationListener(object : android.view.animation.Animation.AnimationListener {
+            override fun onAnimationStart(animation: android.view.animation.Animation?) {}
+            
+            override fun onAnimationEnd(animation: android.view.animation.Animation?) {
+                imageView.setImageResource(images[currentIndex])
+                imageCounter.text = getString(R.string.image_counter, currentIndex + 1, images.size)
+                
+                // Add fade in animation
+                val fadeIn = AnimationUtils.loadAnimation(this@MainActivity, android.R.anim.fade_in)
+                imageView.startAnimation(fadeIn)
+            }
+            
+            override fun onAnimationRepeat(animation: android.view.animation.Animation?) {}
+        })
     }
 }

@@ -5,4 +5,5 @@
     <string name="image_description">Displayed nature image</string>
     <string name="welcome_message">Welcome to Image Viewer</string>
     <string name="image_counter">Image %1$d of %2$d</string>
+    <string name="app_description">A simple image viewer with navigation controls</string>
 </resources>

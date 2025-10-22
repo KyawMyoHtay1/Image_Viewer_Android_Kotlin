@@ -4,33 +4,59 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center"
-    android:padding="20dp"
+    android:padding="24dp"
     android:background="@color/background_color">
 
-    <ImageView
-        android:id="@+id/imageView"
-        android:layout_width="300dp"
-        android:layout_height="300dp"
-        android:scaleType="centerCrop"
-        android:src="@drawable/image1"
-        android:layout_marginBottom="20dp"
-        android:background="@drawable/image_border"
-        android:contentDescription="@string/image_description" />
+    <!-- Title -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/button_color"
+        android:layout_marginBottom="32dp" />
 
+    <!-- Image Container -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginBottom="24dp"
+        android:gravity="center">
+
+        <ImageView
+            android:id="@+id/imageView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_margin="16dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/image1"
+            android:background="@drawable/image_border"
+            android:contentDescription="@string/image_description"
+            android:adjustViewBounds="true" />
+
+    </FrameLayout>
+
+    <!-- Image Counter -->
     <TextView
         android:id="@+id/imageCounter"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Image 1 of 5"
-        android:textSize="16sp"
+        android:text="Image 1 of 10"
+        android:textSize="18sp"
         android:textColor="@color/button_color"
-        android:layout_marginBottom="20dp"
-        android:textStyle="bold" />
+        android:layout_marginBottom="24dp"
+        android:textStyle="bold"
+        android:background="@drawable/image_border"
+        android:padding="12dp" />
 
+    <!-- Navigation Buttons -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:gravity="center">
 
         <Button
             android:id="@+id/btnPrev"
